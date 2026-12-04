@@ -1,0 +1,29 @@
+from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, SubmitField
+from wtforms.validators import InputRequired, Email, Length
+
+class RegisterForm(FlaskForm):
+    email = StringField(
+    'Email',
+    description="Your school email address",
+    validators=[InputRequired(), Email(), Length(max=50)]
+)
+    password = PasswordField(
+    'Password',
+    description="Choose a strong password",
+    validators=[InputRequired(), Length(min=4, max=50)]
+)
+    submit = SubmitField('Register')
+
+class LoginForm(FlaskForm):
+    email = StringField(
+    'Email',
+    description="Your school email address",
+    validators=[InputRequired(), Email(), Length(max=50)]
+)
+    password = PasswordField(
+    'Password',
+    description="Enter your password",
+    validators=[InputRequired(), Length(min=4, max=50)]
+)
+    submit = SubmitField('Login')
